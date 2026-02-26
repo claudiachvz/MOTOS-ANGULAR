@@ -1,0 +1,15 @@
+<h1>Nuestros productos</h1>
+<h1>Contactanos</h1>
+<img src="/Imagen/chrissi_hch-moto-bikes-6868059_1280.jpg" alt="Moto">
+<section class="productos">
+    @for(producto of productos; track producto.id){
+        <article class="producto">
+            <img [src]="producto.imagen" [alt]="producto.nombre">
+            <h3>{{producto.nombre}}</h3>
+            <p>{{producto.descripcion}}</p>
+            <strong>{{producto.precio}}</strong>
+            <br>
+            <button>Ver más</button>
+        </article>
+    }
+</section>
