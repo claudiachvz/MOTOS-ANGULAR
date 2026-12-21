@@ -1,23 +1,26 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 
 import { Header } from './header';
 
 describe('Header', () => {
-  let component: Header;
-  let fixture: ComponentFixture<Header>;
-
-  beforeEach(async () => {
+  it('muestra los 4 enlaces del menú con sus rutas', async () => {
     await TestBed.configureTestingModule({
-      imports: [Header]
-    })
-    .compileComponents();
+      imports: [Header],
+      providers: [provideRouter([])],
+    }).compileComponents();
 
-    fixture = TestBed.createComponent(Header);
-    component = fixture.componentInstance;
+    const fixture = TestBed.createComponent(Header);
     await fixture.whenStable();
-  });
+    const enlaces = Array.from(
+      (fixture.nativeElement as HTMLElement).querySelectorAll('nav a'),
+    ).map((a) => [a.textContent?.trim(), a.getAttribute('href')]);
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
+    expect(enlaces).toEqual([
+      ['Inicio', '/'],
+      ['Nosotros', '/nosotros'],
+      ['Productos', '/productos'],
+      ['Contacto', '/contacto'],
+    ]);
   });
 });

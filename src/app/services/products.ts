@@ -24,14 +24,14 @@ export class Products {
     },
     {
       id: 2,
-      nombre: 'Kawasaky 600',
+      nombre: 'Kawasaki 600',
       descripcion: 'Potente y elegante',
       precio: 9200,
       imagen: '/Imagen/kevinleung78-vietnam-6789287_1280.jpg'
     },
     {
       id: 3,
-      nombre: 'Kawasaky KX 250',
+      nombre: 'Kawasaki KX 250',
       descripcion: 'Moderna y económica',
       precio: 3900,
       imagen: '/Imagen/nanduvasudevan-motorcycle-6580243_1280.jpg'

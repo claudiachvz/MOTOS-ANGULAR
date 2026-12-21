@@ -1,59 +1,65 @@
-# Motos
+# Motos Angular
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.1.4.
+Web de catálogo de motos hecha con **Angular 21** como práctica del curso de Cedavilu Web Academy. Tiene navegación entre páginas, un servicio que provee el catálogo y renderizado en servidor (SSR) con prerender.
 
-## Development server
+## Páginas
 
-To start a local development server, run:
+| Ruta | Página | Contenido |
+|---|---|---|
+| `/` | Inicio | Portada con imagen principal |
+| `/nosotros` | Sobre nosotros | Presentación de la tienda |
+| `/productos` | Productos | Catálogo: una tarjeta por moto con imagen, nombre, descripción y precio |
+| `/contacto` | Contacto | Página de contacto |
+| cualquier otra | — | Redirige al inicio |
 
-```bash
-ng serve
-```
+La cabecera (menú con `routerLink`) y el pie de página son componentes compartidos.
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Stack
 
-## Code scaffolding
+- Angular 21 con componentes standalone y la nueva sintaxis de control de flujo (`@for`)
+- Angular Router
+- Angular SSR (`@angular/ssr` + Express) con prerender de las rutas
+- Tests unitarios con Vitest + jsdom (`@angular/build:unit-test`)
+- TypeScript
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Cómo ejecutar
 
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+Requisitos: Node.js 20 o superior.
 
 ```bash
-ng build
+npm ci
+npm start             # http://localhost:4200
+npm test              # tests unitarios (modo watch)
+npx ng test --watch=false   # tests una sola vez
+npm run build         # compila cliente + servidor en dist/motos
+npm run serve:ssr:motos     # sirve la versión SSR compilada
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## Tests
 
-## Running unit tests
+| Archivo | Qué comprueba |
+|---|---|
+| `services/products.spec.ts` | El servicio devuelve las 4 motos, ids únicos, precio > 0, imagen válida y la marca bien escrita |
+| `pages/products/products.spec.ts` | La página pinta una tarjeta por producto (con un servicio simulado), los datos de cada tarjeta y el caso de catálogo vacío |
+| `components/header/header.spec.ts` | El menú tiene los 4 enlaces con sus rutas |
+| `app.spec.ts` | La app pinta cabecera, contenido y pie; `/productos` muestra el catálogo y una ruta inexistente redirige al inicio |
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+## Estructura
 
-```bash
-ng test
+```
+src/app/
+├── components/   # header, footer
+├── pages/        # home, about, products, contact
+├── services/     # products.ts: catálogo de motos
+├── app.routes.ts
+└── app.routes.server.ts   # prerender SSR
+public/Imagen/    # fotos de las motos
 ```
 
-## Running end-to-end tests
+## Qué aprendí
 
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- Organizar una app Angular en componentes, páginas y servicios.
+- Inyectar un servicio en un componente y pintar listas con `@for` y `track`.
+- Configurar rutas, redirecciones y navegación con `routerLink`.
+- Activar SSR y prerender en Angular.
+- Probar componentes y servicios: simular el servicio con `useValue`, consultar el DOM renderizado y probar la navegación con `RouterTestingHarness`.
